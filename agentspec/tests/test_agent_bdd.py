@@ -4,17 +4,17 @@ from agent_runner import run_agent_query
 
 scenarios("../features/agent.feature")
 
-@given('the agent specification file "agent.yaml"')
-deftest_spec_exists(tmp_path):
-    assert os.path.exists("agent.yaml"), "agent.yaml must exist in the root directory"
+@given('the declarative agent specification file "agent.yaml"')
+def verify_spec_exists():
+    assert os.path.exists("agent.yaml"), "agent.yaml must exist"
 
-@when('the user asks "{prompt}"', target_fixture="agent_output")
-def ask_agent(prompt):
-    # Ensure Ollama is running locally with llama3
-    return run_agent_query(prompt)
+@when('the user submits a query requiring tool context', target_fixture="agent_output")
+def submit_query():
+    # Example query leveraging the ReAct loop
+    return run_agent_query("List available files using your tools or summarize the current directory status.")
 
-@then("the agent response should not be empty")
-def verify_response(agent_output):
+@then("the agent should execute successfully via LiteLLM and return a response")
+def verify_result(agent_output):
     assert agent_output is not None
     assert len(agent_output.strip()) > 0
-    print(f"\n[Agent output received]: {agent_output}")
+    print(f"\n[MCP Agent Response]: {agent_output}")

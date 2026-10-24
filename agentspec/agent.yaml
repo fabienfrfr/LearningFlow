@@ -1,12 +1,18 @@
 spec_version: "1.0"
 kind: Agent
 metadata:
-  name: "ollama_litellm_agent"
-  description: "Simple agent running on local Ollama via LiteLLM"
+  name: "mcp_ollama_agent"
+  description: "Production agent using standard MCP tools and local Ollama"
 
 spec:
   system_prompt: |
-    You are a helpful and concise assistant. Answer directly.
+    You are an autonomous ReAct assistant. Use the available MCP tools to answer the user request step-by-step.
+
+  # Standard MCP tool integration block
+  tools:
+    - name: "mcp_toolbox"
+      server_url: "http://localhost:8000/mcp" # Standard MCP endpoint
+
   llm_config:
     name: "litellm_ollama"
     model_id: "ollama/llama3"
