@@ -1,0 +1,12 @@
+spec_version: "1.0"
+kind: Agent
+metadata:
+  name: "ollama_litellm_agent"
+  description: "Simple agent running on local Ollama via LiteLLM"
+
+spec:
+  system_prompt: |
+    You are a helpful and concise assistant. Answer directly.
+  llm_config:
+    name: "litellm_ollama"
+    model_id: "ollama/llama3"
